@@ -1,0 +1,105 @@
+###
+# @name login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "lgeerthana18@gmail.com",
+  "password": "Geerthana123"
+}
+
+###
+GET http://localhost:5000/api/profile
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+POST http://localhost:5000/api/files/upload
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: multipart/form-data; boundary=SmartVaultBoundary
+
+--SmartVaultBoundary
+Content-Disposition: form-data; name="file"; filename="testfile.txt"
+Content-Type: text/plain
+
+This is my SmartVault file upload test.
+--SmartVaultBoundary--
+
+###
+GET http://localhost:5000/api/files
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+GET http://localhost:5000/api/files/download/3
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+DELETE http://localhost:5000/api/files/3
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+PUT http://localhost:5000/api/files/5
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "file_name": "My_SmartVault_File.txt"
+}
+
+###
+POST http://localhost:5000/api/links/add
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "link_name": "YouTube",
+  "url": "https://www.youtube.com"
+}
+
+###
+GET http://localhost:5000/api/links
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+PUT http://localhost:5000/api/links/3
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "link_name": "YouTube Official",
+  "url": "https://www.youtube.com"
+}
+
+###
+DELETE http://localhost:5000/api/links/3
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+GET http://localhost:5000/api/apps
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+POST http://localhost:5000/api/apps/add
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "app_name": "YouTube Music",
+  "app_description": "Music Streaming Application"
+}
+
+###
+PUT http://localhost:5000/api/apps/3
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "app_name": "YouTube Music Premium",
+  "app_description": "Premium Music Streaming Application"
+}
+
+###
+DELETE http://localhost:5000/api/apps/3
+Authorization: Bearer {{login.response.body.$.token}}
+
+###
+GET http://localhost:5000/api/health

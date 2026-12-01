@@ -1,0 +1,7 @@
+node_modules/
+.env
+smartvault.db
+uploads/*
+tests/
+testfile.txt
+downloaded_testfile.txt

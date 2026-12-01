@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartVault</title><link rel="stylesheet" href="style.css"></head><body class="locked">
+<div id="loginGate" class="login-gate">
+  <div class="login-card">
+    <div class="login-mark">✦</div><small>YOUR PRIVATE DIGITAL SPACE</small>
+    <h1>Welcome to <span>SmartVault</span></h1>
+    <p id="loginMessage">Create a password to lock your personal space.</p>
+    <form id="loginForm">
+      <label for="loginName">Your name</label>
+      <input id="loginName" autocomplete="username" placeholder="Enter your name" required>
+
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="Enter your email" required>
+
+      <label for="loginPassword">Password</label>
+      <div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Create or enter password" required minlength="4"><button type="button" id="togglePassword">Show</button></div>
+      <button class="login-submit" type="submit" id="loginSubmit">Create my vault</button>
+    </form>
+    <small class="login-note">Demo lock for this browser only. Do not use a password you use elsewhere.</small>
+  </div>
+</div>
+<div id="introSplash" class="intro-splash hide" aria-hidden="true"><div class="splash-stars">✦　✧　✦</div><div class="splash-logo">S</div><h2>SmartVault</h2><p>Your private digital space</p></div>
+<aside><h2>✦ SmartVault</h2><p class="sub">YOUR PERSONAL SPACE</p><div class="profile">● <b id="who">My Space</b><button id="logout" class="logout">Lock</button></div><nav><button data-page="home">⌂ Overview</button><button data-page="files">▧ My Files</button><button data-page="media">▣ Photos & Videos</button><button data-page="docs">▤ Documents</button><button data-page="music">♫ Music</button><button data-page="apps">▦ Mini Apps</button><button data-page="mainapps">✦ Main Apps</button><button data-page="links">↗ Saved Links</button><button data-page="trash">♲ Recently Deleted</button></nav><button id="theme">◐ Change background</button><p class="hint">Saved in this browser on this device.</p></aside>
+<main><header><div><small>WELCOME TO YOUR SPACE</small><h1 id="title">Everything in one place.</h1></div><button id="upload">＋ Upload files</button></header>
+<section id="home" class="page"><div class="hero"><small>✦ YOUR DIGITAL HOME</small><h1>Keep your world<br><span>beautifully organized.</span></h1><p>Save your photos, videos, documents and useful tools in one simple space.</p><button onclick="showUpload()">Upload something ＋</button><div class="floating">▣　▤　✦</div></div><div class="stats"><div>ALL FILES<b id="count">0</b></div><div>PHOTOS & VIDEOS<b id="mc">0</b></div><div>DOCUMENTS<b id="dc">0</b></div><div>MINI APPS<b>6</b></div></div><h2>Quick access</h2><div class="tiles"><button data-page="media">▣<b>Photos & Videos</b><small>View saved memories</small></button><button data-page="docs">▤<b>Documents</b><small>Keep PDFs and files</small></button><button data-page="music">♫<b>Music</b><small>Listen to saved audio</small></button><button data-page="apps">▦<b>Mini Apps</b><small>Use tools right here</small></button><button data-page="links">↗<b>Saved Links</b><small>Favorite websites</small></button><button data-page="mainapps">✦<b>Main Apps</b><small>Open your favorite apps</small></button></div></section>
+<section id="files" class="page hide"><h2>My Files</h2><p>Every file you save appears here.</p><div id="all" class="grid"></div></section>
+<section id="media" class="page hide"><h2>Photos & Videos</h2><p>Your saved images and videos.</p><h3>Photos</h3><div id="photolist" class="grid"></div><h3>Videos</h3><div id="videolist" class="grid"></div></section>
+<section id="docs" class="page hide"><h2>Documents</h2><p>PDFs and other documents.</p><div id="doclist" class="grid"></div></section>
+<section id="music" class="page hide"><h2>Music</h2><p>Your saved audio files.</p><div id="musiclist" class="grid"></div></section>
+<section id="apps" class="page hide"><h2>Mini Apps</h2><p>These tools run inside SmartVault. No Play Store installation needed.</p><div class="tiles apps"><button onclick="app('calc')">＋<b>Calculator</b><small>Quick calculations</small></button><button onclick="app('notes')">✎<b>Notes</b><small>Write and save notes</small></button><button onclick="app('todo')">✓<b>To-do List</b><small>Track your tasks</small></button><button onclick="app('calendar')">▦<b>Calendar</b><small>Today's date</small></button><button onclick="app('gallery')">▣<b>My Gallery</b><small>Browse saved photos</small></button><button onclick="app('player')">▶<b>Video Player</b><small>Play saved videos</small></button></div><div id="workspace" class="workspace hide"><button class="right" onclick="document.getElementById('workspace').classList.add('hide')">✕ Close</button><h2 id="appname"></h2><div id="appbody"></div></div></section>
+<section id="mainapps" class="page hide"><h2>Main Apps</h2><p>Open your favorite websites directly from SmartVault.</p><div class="tiles apps main-apps">
+<a class="main-app-card youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="app-symbol">▶</span><b>YouTube</b><small>Videos, learning and entertainment</small><span class="open-label">Open app ↗</span></a>
+<a class="main-app-card instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="app-symbol">◎</span><b>Instagram</b><small>Photos, reels and messages</small><span class="open-label">Open app ↗</span></a>
+<a class="main-app-card linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><span class="app-symbol">in</span><b>LinkedIn</b><small>Career and professional networking</small><span class="open-label">Open app ↗</span></a>
+<a class="main-app-card whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer"><span class="app-symbol">◉</span><b>WhatsApp</b><small>Chats and communication</small><span class="open-label">Open app ↗</span></a>
+</div><p class="app-note">These buttons open the official websites in a new tab. Sign-in may be required.</p></section>
+
+<section id="links" class="page hide">
+    <h2>Saved Links</h2>
+
+    <div class="linkform">
+        <input id="lname" placeholder="Link name">
+
+        <select id="lcategory">
+            <option value="">Select category</option>
+            <option value="Learning">Learning</option>
+            <option value="Work / Projects">Work / Projects</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Useful Tools">Useful Tools</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input id="lreason" placeholder="Why are you saving this link?">
+
+        <input id="lurl" placeholder="Paste website link (https://...)">
+
+        <button type="button" onclick="window.saveLink()">Save link</button>
+    </div>
+
+    <div id="linklist"></div>
+</section>
+<section id="trash" class="page hide"><h2>Recently Deleted</h2><div id="trashlist" class="grid"></div></section>
+<footer>SmartVault Demo · Keep an independent backup of important files.</footer></main>
+<div id="modal" class="modal hide"><div class="dialog"><button class="right" onclick="closeModal()">✕</button><small>ADD TO YOUR LIBRARY</small><h2>Save a new file</h2><p>Choose a file and give it a name.</p><input type="file" id="pick" multiple><input id="fname" placeholder="Name for this file"><select id="category"><option>Auto detect</option><option>Photos</option><option>Videos</option><option>Documents</option><option>Music</option><option>Other</option></select><p id="picked" class="sub">No files selected</p><button onclick="saveFiles()">Save to my SmartVault</button></div></div>
+<div id="preview" class="modal hide"><div class="dialog wide"><button class="right" onclick="document.getElementById('preview').classList.add('hide')">✕</button><h2 id="pname"></h2><div id="pbody"></div></div></div><div id="toast"></div><script src="script.js"></script></body></html>
