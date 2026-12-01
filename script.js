@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://smartvault-week6-deployment.onrender.com";
 const DB='svault_updated';let db,selected=[];const $=id=>document.getElementById(id);function msg(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function openDBForUser(email) {
     const owner = (
